@@ -298,11 +298,16 @@ html{scroll-behavior:smooth}.plan{scroll-margin-top:90px}
 .plan.dark .pd:hover{background:light-dark(#3D5A4B,#3A5446)}
 @media(max-width:700px){.pd{background:light-dark(rgba(255,255,255,.55),rgba(245,242,234,.07))}.plan.dark .pd{background:rgba(245,242,234,.08)}}
 input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
+.logo-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-l{display:none}:root:not([data-theme=light]) .logo-d{display:inline-block}}
+:root[data-theme=dark] .logo-l{display:none}:root[data-theme=dark] .logo-d{display:inline-block}
+:root[data-theme=light] .logo-d{display:none}
+.logo-d{filter:none!important}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
- <a href="#top" aria-label="ECEN Hospitality, back to top"><img class="logo" src="img/ecen_logo.png" alt="ECEN Hospitality"></a>
+ <a href="#top" aria-label="ECEN Hospitality, back to top"><img class="logo logo-l" src="img/ecen_logo.png" alt="ECEN Hospitality"><img class="logo logo-d" src="img/ecen_logo_light.png" alt="" aria-hidden="true"></a>
  <div class="links"><a href="#kitchens">The kitchens</a><a href="#hosts">Your hosts</a><a href="#packages">Packages</a><a href="#enquire">Enquire</a><a href="#contact">Contact</a></div>
  <a class="btn btn-warm" href="#enquire">Request a quotation</a>
 </div></nav>
@@ -412,7 +417,7 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
  </div>
 </div></section>
 
-<footer><img src="img/mono.png" alt="ECEN Hospitality"><span>ECEN Hospitality · Culinary, Breathe &amp; Indulge · Da Nang · Hoi An · 4–5 days</span></footer>
+<footer><img class="logo-l" src="img/mono.png" alt="ECEN Hospitality"><img class="logo-d" src="img/mono_light.png" alt="" aria-hidden="true"><span>ECEN Hospitality · Culinary, Breathe &amp; Indulge · Da Nang · Hoi An · 4–5 days</span></footer>
 
 <script>
 {
