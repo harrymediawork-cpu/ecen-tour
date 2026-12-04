@@ -256,7 +256,7 @@ nav .logo{height:30px}
   <h2 style="font-size:clamp(32px,3.6vw,46px)">A quiet return <i>to nature</i></h2>
   <p class="lead" style="margin-top:18px">Between the flavours, the journey falls silent on purpose. Let the sea set the pace of your afternoon, and rest in spa rituals scented with the same herbs you cooked with that morning.</p>
   <p class="lead" style="margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,1.8vw,24px);color:var(--accent)">Nothing to do, nowhere to be. Just breathe.</p>
-  <p class="addon"><b>Add-on</b> · A basket boat through the Cam Thanh water-coconut forest, A$50 per person</p>
+  <p class="addon"><b>Add-on</b> · A basket boat through the Cam Thanh water-coconut forest, A$70 per person</p>
  </div>
 </div></section>
 
@@ -343,18 +343,18 @@ document.getElementById('pks').innerHTML=pks.map(([s,n,r,sub,d,p])=>`<div class=
 const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · from A$2,500',h:'Live it <i>like a local</i>',l:'For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, villages and family tables.',d:[
  ['01','Arrive',[['On arrival','Private airport transfer'],['Afternoon','Welcome massage at the resort'],['Evening','At leisure']]],
  ['02','Hoi An by hand',[['10:00','Banh mi and phin coffee workshop'],['11:30','Tra Que cooking class and garden lunch'],['16:30','Sunset cruise on the Thu Bon River'],['18:00','Ancient Town by lantern light']]],
- ['03','Herbs &amp; craft',[['Morning','Herbal healing and farm-to-table lunch'],['14:00','Woodcarving with village artisans'],['17:30','Street food night by scooter']]],
+ ['03','Herbs &amp; street food',[['Morning','Herbal healing and farm-to-table lunch'],['Afternoon','At leisure'],['17:30','Street food night by scooter']]],
  ['04','Village life',[['Morning','At leisure'],['13:30','Vintage Vespa to the village makers'],['18:30','Dinner in a family home']]],
  ['05','Farewell',[['Morning','Breakfast at leisure'],['Departure','Private airport transfer']]]],
- f:'Add-on: Cam Thanh basket boat, A$50 per person. Travelling with children: any experience not suited to young guests is swapped for a herbal foot massage.'},
+ f:'Add-ons: Cam Thanh basket boat, A$70 per person; woodcarving with village artisans, A$50 per person. Travelling with children: any experience not suited to young guests is swapped for a herbal foot massage.'},
  {n:'Quiet Luxury',k:'4 days, 3 nights · from A$3,200',h:'Exceptional, <i>unhurried</i>',l:'For those who want to switch off completely, pampered from arrival to departure, while still tasting the very best of Hoi An.',d:[
  ['01','Arrive in stillness',[['On arrival','Private airport transfer'],['Afternoon','Welcome massage, then daily spa treatments begin'],['Evening','Dinner at the resort']]],
  ['02','The essence of Hoi An',[['10:00','Private banh mi and phin coffee workshop'],['11:30','Tra Que garden lunch and herbal foot massage'],['Afternoon','Spa, pool and beach at the resort']]],
  ['03','Rest, then the rice fields',[['Morning','A slow morning: daily spa, pool, beach'],['13:30','Vintage Vespa to the villages at sunset'],['Evening','Dinner at leisure at the resort']]],
  ['04','Farewell',[['Morning','A late breakfast and a last swim'],['Departure','Private airport transfer']]]],
- f:'Add-ons: Cam Thanh basket boat, A$50 per person. Sunset cruise and herbal farm morning on request.'}];
+ f:'Add-ons: Cam Thanh basket boat, A$70 per person. Sunset cruise and herbal farm morning on request.'}];
 document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><div class="pl" style="--n:${p.d.length}">${p.d.map(([n,t,it])=>`<div class="pd"><p class="pd-n">${n}</p><h4>${t}</h4>${it.map(([tm,x])=>`<p><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div><p class="pl-foot">${p.f}</p></div>`).join('');
-const cols=[['Add-ons',['Cam Thanh basket boat through the water-coconut forest, A$50 per person','Quiet Luxury: sunset cruise and herbal farm morning on request','Travelling with children: any experience not suited to young guests is swapped for a herbal foot massage']],
+const cols=[['Add-ons',['Cam Thanh basket boat through the water-coconut forest, A$70 per person','Explore & Experience: woodcarving with village artisans, A$50 per person','Quiet Luxury: sunset cruise and herbal farm morning on request','Travelling with children: any experience not suited to young guests is swapped for a herbal foot massage']],
  ['Price notes',['Per person, twin or double share, minimum 2 guests, excluding international flights','Valid for departures March – July 2027, subject to availability','Public holidays (30 April – 2 May) may attract a surcharge','Room upgrades and single rooms on request, at a supplement']],
  ['Travelling well',['No cooking experience needed; every class is privately guided','Light, breathable clothing and comfortable shoes','Share dietary needs or allergies when booking','The sequence may adjust around weather, to protect each experience']]];
 document.getElementById('cols').innerHTML=cols.map(([h,l])=>`<div class="fade"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
