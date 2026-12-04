@@ -287,6 +287,17 @@ html{scroll-behavior:smooth}.plan{scroll-margin-top:90px}
  .pd:hover{transform:none;box-shadow:none}
  .pl-foot{margin-right:20px}
 }
+/* Dark mode: keep every added surface readable */
+.pk{background:light-dark(#F3EFE6,#2B3A31)}
+.pk.dark{background:light-dark(#344E41,#3A5A40)}
+.pk-cta{background:light-dark(#344E41,#C9D3A8);color:light-dark(#F5F2EA,#1F2B24);border-color:light-dark(#344E41,#C9D3A8)}
+.pk-cta:hover{background:light-dark(#24332B,#F1EEE5);color:light-dark(#F5F2EA,#1F2B24)}
+.pd:hover{background:light-dark(#FBF9F4,#2F4036)}
+.pd:hover .pd-n{color:var(--accent)}
+.plan.dark{background:light-dark(#344E41,#2E4538)}
+.plan.dark .pd:hover{background:light-dark(#3D5A4B,#3A5446)}
+@media(max-width:700px){.pd{background:light-dark(rgba(255,255,255,.55),rgba(245,242,234,.07))}.plan.dark .pd{background:rgba(245,242,234,.08)}}
+input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 </style>
 </head>
 <body>
