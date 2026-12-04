@@ -214,6 +214,26 @@ nav .logo{height:30px}
 .pd:hover .pd-n{color:#3A5A40}.plan.dark .pd:hover .pd-n{color:#FCDEBE}
 @media(hover:none),(prefers-reduced-motion:reduce){.pd,.pd:hover{transform:none}.pl:hover .pd:not(:hover){opacity:1}}
 img[src="img/herbs.jpg"]{object-position:30% 45%}
+/* Chapters: full-bleed, square images that meet corner to corner */
+#chs{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.ch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+.ch+.ch{margin-top:0}
+.ch .media{height:clamp(380px,40vw,620px);overflow:hidden}
+.ch .media.duo{gap:0}
+.ch .ph{border-radius:0;box-shadow:none;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.ch .ph:hover{transform:scale(1.04);box-shadow:none}
+.ch>div:not(.media){align-self:center;padding:clamp(40px,5vw,72px) clamp(32px,5vw,88px) clamp(40px,5vw,72px) max(5vw,calc((100vw - 1080px)/2))}
+.ch.flip>div:not(.media){padding:clamp(40px,5vw,72px) max(5vw,calc((100vw - 1080px)/2)) clamp(40px,5vw,72px) clamp(32px,5vw,88px)}
+@media(max-width:900px){.ch>div:not(.media),.ch.flip>div:not(.media){padding:28px max(5vw,20px) 48px}.ch .media{height:clamp(260px,70vw,420px)}}
+/* Slightly larger type overall */
+body{font-size:17.5px}
+.lead{font-size:clamp(17px,1.55vw,20px)}
+.kicker,.ch .no{font-size:13px}
+.ch h3,.exp h3{font-size:clamp(30px,3.2vw,42px)}
+.pd p{font-size:15.5px}.pd h4{font-size:24px}.pd b{font-size:12px}
+.pl-foot,.addon,.note{font-size:15.5px}
+nav a{font-size:17px}
+@media(max-width:900px){.ch{grid-template-columns:minmax(0,1fr)}.ch.flip .media{order:0}}
 </style>
 </head>
 <body>
