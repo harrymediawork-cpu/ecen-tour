@@ -205,6 +205,14 @@ nav .logo{height:30px}
 .pl-foot{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px;font-size:14px;color:var(--label)}
 @media(max-width:900px){.pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.pks.two,.pl{grid-template-columns:minmax(0,1fr)}}
+.pd{position:relative;padding:16px 16px 20px;margin:0 -16px;border-radius:0;transition:border-radius .4s ease,transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),background-color .4s ease,opacity .4s ease,border-color .4s ease;will-change:transform}
+.pl{gap:24px 32px}
+.pl:hover .pd:not(:hover){opacity:.55}
+.pd:hover{border-radius:10px;transform:translateY(-8px) scale(1.035);background:#FBF9F4;box-shadow:0 18px 40px rgba(36,51,43,.12),0 4px 10px rgba(36,51,43,.06);border-top-color:transparent;z-index:2}
+.plan.dark .pd:hover{background:#3D5A4B;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.pd .pd-n{transition:color .4s ease}
+.pd:hover .pd-n{color:#3A5A40}.plan.dark .pd:hover .pd-n{color:#FCDEBE}
+@media(hover:none),(prefers-reduced-motion:reduce){.pd,.pd:hover{transform:none}.pl:hover .pd:not(:hover){opacity:1}}
 </style>
 </head>
 <body>
