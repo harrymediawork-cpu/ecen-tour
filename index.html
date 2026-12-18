@@ -303,6 +303,16 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 :root[data-theme=dark] .logo-l{display:none}:root[data-theme=dark] .logo-d{display:inline-block}
 :root[data-theme=light] .logo-d{display:none}
 .logo-d{filter:none!important}
+/* Full-bleed hero */
+.hero.hero-full{position:relative;min-height:min(100svh,920px);display:flex;align-items:center;padding:clamp(96px,12vw,160px) max(5vw,20px) clamp(72px,9vw,120px);background:#14201A}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;animation:heroIn 2.4s cubic-bezier(.22,1,.36,1) both}
+@keyframes heroIn{from{transform:scale(1.08);opacity:.6}to{transform:none;opacity:1}}
+.hero.hero-full::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(14,24,19,.86) 0%,rgba(14,24,19,.62) 38%,rgba(14,24,19,.12) 72%,rgba(14,24,19,0) 100%),linear-gradient(0deg,rgba(14,24,19,.45) 0%,rgba(14,24,19,0) 35%)}
+.hero.hero-full .wrap{position:relative;z-index:1;display:block;width:100%}
+.hero.hero-full .hero-txt{max-width:640px;padding-bottom:0}
+@media(max-width:700px){.hero.hero-full{align-items:flex-end;min-height:88svh}.hero.hero-full::after{background:linear-gradient(0deg,rgba(14,24,19,.9) 0%,rgba(14,24,19,.7) 45%,rgba(14,24,19,.15) 80%)}.hero-bg img{object-position:62% 50%}}
+@media(prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
 </style>
 </head>
 <body>
@@ -312,14 +322,14 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
  <a class="btn btn-warm" href="#enquire">Request a quotation</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero hero-full" id="top"><picture class="hero-bg"><source media="(max-width:700px)" srcset="img/hero-pool-m.jpg"><img src="img/hero-pool.jpg" alt="A glass of red wine and two bottles resting on the edge of a turquoise pool"></picture><div class="wrap">
  <div class="hero-txt">
   <p class="kicker">A private culinary retreat · Hoi An &amp; Da Nang</p>
   <h1>Culinary, Breathe &amp; <i>Indulge</i></h1>
   <p class="lead">Flour on your hands at dawn, herbs warm from the soil by noon, a lantern-lit table by night. A journey through Central Vietnam’s kitchens, baking and cooking beside the people who keep its recipes alive.</p>
   <div class="btns"><a class="btn btn-warm" href="#enquire">Request a quotation</a><a class="btn btn-line" href="#kitchens">Step into the kitchens</a></div>
  </div>
- <div class="hero-img"><img src="img/banhmi-coffee.jpg" alt="Freshly baked banh mi in a woven basket beside iced Vietnamese coffee"></div>
+ 
 </div></header>
 
 <section class="band"><div class="wrap fade">
@@ -376,7 +386,6 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 </div></section>
 
 <section class="band enq" id="enquire"><div class="wrap" style="max-width:880px">
- <p class="kicker">Request a quotation</p>
  <h2 style="font-size:clamp(32px,4vw,50px)">Let us set <i>your table</i></h2>
  <p class="lead" style="margin-top:18px">Tell us when you would like to travel and how you like to cook and rest. We will reply with the full itinerary and a tailored quotation for your dates and flights.</p>
  <form id="f" novalidate>
@@ -400,7 +409,6 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 </div></section>
 
 <section class="band" id="details"><div class="wrap">
- <p class="kicker">Before you travel</p>
  <h2 style="font-size:clamp(32px,3.6vw,46px)">Everything, <i>quietly taken care of</i></h2>
  <div class="cols" id="cols"></div>
 </div></section>
@@ -432,25 +440,25 @@ const chs=[
  ['streetfood.jpg','Hoi An by night','Down the <i>alleyways</i>','Leave the lanterns behind and follow local drivers into the narrow lanes where Hoi An truly eats. Plastic stools on the pavement, broths that have simmered for hours, recipes handed down through generations of the same family. Stall by stall, taste the town as its people have always lived it: unhurried, generous and honest to the last bite.','Family recipes, stall by stall · the lanes locals call home']];
 document.getElementById('chs').innerHTML=chs.map(([s,n,h,p,m,s2],i)=>`<article class="ch fade ${i%2?'flip':''}"><div class="media${s2?' duo':''}"><img class="ph" src="img/${s}" alt="" loading="lazy">${s2?`<img class="ph" src="img/${s2}" alt="The lantern-lit lounge of the private river boat" loading="lazy">`:''}</div><div><p class="no">${n}</p><h3>${h}</h3><p class="lead">${p}</p></div></article>`).join('')+
  `<div class="wide fade"><div class="frame"><img src="img/lanterns-night.jpg" alt="Hoi An Ancient Town at night, lantern boats beneath the bridge" style="object-position:50% 78%" loading="lazy"><div class="cap"><p class="kicker">Hoi An by night</p><h3 style="font-size:clamp(28px,3.2vw,44px);margin:6px 0 12px">An evening in <i>lantern light</i></h3><p class="lead">After the sunset cruise, an unhurried walk through the glowing streets of Hoi An Ancient Town as the river fills with lanterns.</p></div></div></div>`;
-const pks=[['stay-1.jpg','Explore &amp; Experience','For the curious and the outdoorsy','5 days, 4 nights · beachfront resort','Five days to live Hoi An the way its people do. Bake bread at dawn, cook in a village garden, drift down the river at sunset, slip into the alleys after dark, and end the journey around a local family’s dinner table.','A$2,500'],
- ['stay-3.jpg','Quiet Luxury','For those ready to switch off completely','4 days, 3 nights · private-villa spa sanctuary','Four days that ask nothing of you. Wake in your own pool villa and let two spa rituals a day, yoga and breathwork slow you down, stepping out only for Hoi An’s finest moments: bread made by hand, a garden lunch in Tra Que, the rice fields at sunset.','A$3,200']];
+const pks=[['stay-1.jpg','Explore &amp; Experience','For the curious and the outdoorsy','5 days, 4 nights · Palm Garden Beach Resort &amp; Spa','Five days to live Hoi An the way its people do. Bake bread at dawn, cook in a village garden, drift down the river at sunset, slip into the alleys after dark, and end the journey around a local family’s dinner table.','A$2,500'],
+ ['stay-3.jpg','Quiet Luxury','For those ready to switch off completely','4 days, 3 nights · TIA Wellness Resort','Four days that ask nothing of you. Wake in your own pool villa and let two spa rituals a day, yoga and breathwork slow you down, stepping out only for Hoi An’s finest moments: bread made by hand, a garden lunch in Tra Que, the rice fields at sunset.','A$3,200']];
 const pkTags=['Discovery &amp; local life','Total rest &amp; wellness'];
 document.getElementById('pks').innerHTML=pks.map(([s,n,r,sub,d,p],i)=>`<div class="pk fade ${i?'dark':''}"><div class="pk-media"><img class="ph" src="img/${s}" alt="" loading="lazy"><span class="pk-tag">${pkTags[i]}</span></div><div class="pk-body"><h3>${n}</h3><p class="rec">${r}</p><p class="sub">${sub}</p><p class="desc">${d}</p><div class="price"><b>From, per person</b><span>${p}</span></div><div class="pk-ctas"><a class="btn pk-cta" href="#enquire" data-pk="${n.replace('&amp;','&')}">Request this journey</a><a class="pk-link" href="#plan-${i}">See the itinerary</a></div></div></div>`).join('');
-const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · from A$2,500',h:'Live it <i>like a local</i>',l:'For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, villages and family tables.',d:[
+const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · Palm Garden Beach Resort &amp; Spa · from A$2,500',h:'Live it <i>like a local</i>',l:'For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, villages and family tables.',d:[
  ['01','Arrive',[['On arrival','Private airport transfer'],['Afternoon','Welcome massage at the resort'],['Evening','At leisure']]],
  ['02','Hoi An by hand',[['10:00','Banh mi and phin coffee workshop'],['11:30','Tra Que cooking class and garden lunch'],['16:30','Sunset cruise on the Thu Bon River'],['18:00','Ancient Town by lantern light']]],
  ['03','Herbs &amp; street food',[['Morning','Herbal healing and farm-to-table lunch'],['Afternoon','At leisure'],['17:30','Street food night by scooter']]],
  ['04','Village life',[['Morning','At leisure'],['13:30','Vintage Vespa to the village makers'],['18:30','Dinner in a family home']]],
  ['05','Farewell',[['Morning','Breakfast at leisure'],['Departure','Private airport transfer']]]],
- f:'Add-ons: Cam Thanh basket boat, A$70 per person; woodcarving with village artisans, A$50 per person. Travelling with children: any experience not suited to young guests is swapped for a herbal foot massage.'},
- {n:'Quiet Luxury',k:'4 days, 3 nights · from A$3,200',h:'Exceptional, <i>unhurried</i>',l:'For those who want to switch off completely: a private pool villa, two spa rituals a day, yoga and breathwork, with the very best of Hoi An woven in.',d:[
+ f:''},
+ {n:'Quiet Luxury',k:'4 days, 3 nights · TIA Wellness Resort · from A$3,200',h:'Exceptional, <i>unhurried</i>',l:'For those who want to switch off completely: a private pool villa, two spa rituals a day, yoga and breathwork, with the very best of Hoi An woven in.',d:[
  ['01','Arrive in stillness',[['On arrival','Private transfer to your pool villa; all-day breakfast and a wellness mini bar throughout'],['18:00','Gentle Hatha yoga'],['20:00','Evening spa ritual']]],
  ['02','The essence of Hoi An',[['07:00','Sunrise Vinyasa yoga'],['08:15','Morning spa ritual, then breakfast'],['10:00','Private banh mi and phin coffee workshop'],['11:30','Tra Que cooking lunch and herbal foot massage'],['20:00','Evening spa ritual']]],
  ['03','Breath &amp; rice fields',[['Morning','Yoga, guided breathwork and morning spa'],['13:30','Vintage Vespa to the villages at sunset'],['Evening','Wellness ritual and evening spa']]],
  ['04','A last ritual',[['Morning','Final spa session, yoga or breathwork'],['All day','Your villa and breakfast until your flight'],['Departure','Private airport transfer']]]],
- f:'Yoga and breathwork are optional. Evening wellness rituals vary by day of the week. Add-ons: Cam Thanh basket boat, A$70 per person. Herb farm morning and sunset cruise on request.'}];
-document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}" id="plan-${i}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><p class="swipe">Swipe through the days</p><div class="pl" style="--n:${p.d.length}">${p.d.map(([n,t,it])=>`<div class="pd"><p class="pd-n">Day ${+n}</p><h4>${t}</h4>${it.map(([tm,x])=>`<p><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div><p class="pl-foot">${p.f}</p></div>`).join('');
-const cols=[['Add-ons',['Cam Thanh basket boat through the water-coconut forest, A$70 per person','Explore & Experience: woodcarving with village artisans, A$50 per person','Quiet Luxury: sunset cruise and herbal farm morning on request','Travelling with children: any experience not suited to young guests is swapped for a herbal foot massage']],
+ f:'Yoga and breathwork are optional. Evening wellness rituals vary by day of the week.'}];
+document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}" id="plan-${i}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><p class="swipe">Swipe through the days</p><div class="pl" style="--n:${p.d.length}">${p.d.map(([n,t,it])=>`<div class="pd"><p class="pd-n">Day ${+n}</p><h4>${t}</h4>${it.map(([tm,x])=>`<p><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div>${p.f?`<p class="pl-foot">${p.f}</p>`:''}</div>`).join('');
+const cols=[['Add-ons',['Available with both packages','Cam Thanh basket boat through the water-coconut forest · A$70 per person','Woodcarving with village artisans · A$50 per person','Sunset cruise on the Thu Bon River · price on request','Herbal healing farm morning · price on request']],
  ['Price notes',['Per person, twin or double share, minimum 2 guests, excluding international flights','Valid for departures March – July 2027, subject to availability','Public holidays (30 April – 2 May) may attract a surcharge','Room upgrades and single rooms on request, at a supplement']],
  ['Travelling well',['No cooking experience needed; every class is privately guided','Light, breathable clothing and comfortable shoes','Share dietary needs or allergies when booking','The sequence may adjust around weather, to protect each experience']]];
 document.getElementById('cols').innerHTML=cols.map(([h,l])=>`<div class="fade"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
