@@ -332,12 +332,6 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 .pk-hi li{border-top:1px solid var(--rule);padding:9px 0;font-size:16px;line-height:1.4}
 .pk.dark .pk-hi li{border-top-color:rgba(245,242,234,.25);color:#F5F2EA}
 .pk .desc{flex:none}.pk .price{margin-top:auto!important}.pk-hi{margin-bottom:22px}
-/* Dinner note under the itinerary */
-.pl-dinner{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 32px;margin-top:22px;border-top:1px solid var(--rule);padding:22px 0 8px}
-.pl-dinner h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;line-height:1.2;margin:0}
-.pl-dinner p{margin:0;color:var(--muted);max-width:68ch}
-.plan.dark .pl-dinner{border-color:rgba(245,242,234,.3)}.plan.dark .pl-dinner p{color:#DAD7CD}
-@media(max-width:700px){.pl-dinner{grid-template-columns:minmax(0,1fr);margin-right:20px}}
 /* Optional add-ons */
 .extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:clamp(32px,4vw,52px)}
 .extras article{display:flex;flex-direction:column}
@@ -522,9 +516,8 @@ const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · Palm Garden Be
   ['18:00','Riverside table for dinner, across from the Japanese Bridge'],
   ['20:30','Evening spa ritual']]],
  ['Day 4','A last ritual','Da Nang',[['Morning','Final spa ritual, yoga or breathwork']]]],
- g:['Dinner on Day 3','Your table is reserved by the river, across from the Japanese Bridge, just as the lanterns come on. Dinner arrives course by course, modern Vietnamese cooking beautifully plated and served with quiet attention. There is nothing to arrange and nowhere to rush to, only the old town glowing across the water.'],
  f:'Yoga and breathwork are optional. The resort also hosts calming group sessions on selected evenings.'}];
-document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}" id="plan-${i}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><p class="swipe">Swipe through the days</p><div class="pl" style="--n:${p.d.length}">${p.d.map(([n,t,pl,it])=>`<div class="pd"><p class="pd-n">${n}</p><h4>${t}</h4><p class="pd-place">${pl}</p>${it.map(([tm,x])=>`<p><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div>${p.g?`<div class="pl-dinner"><h4>${p.g[0]}</h4><p>${p.g[1]}</p></div>`:''}${p.f?`<p class="pl-foot">${p.f}</p>`:''}</div>`).join('');
+document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}" id="plan-${i}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><p class="swipe">Swipe through the days</p><div class="pl" style="--n:${p.d.length}">${p.d.map(([n,t,pl,it])=>`<div class="pd"><p class="pd-n">${n}</p><h4>${t}</h4><p class="pd-place">${pl}</p>${it.map(([tm,x])=>`<p><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div>${p.f?`<p class="pl-foot">${p.f}</p>`:''}</div>`).join('');
 const cols=[['Add-ons',['Available with both packages','Cam Thanh basket boat through the water-coconut forest · A$70 per person','Woodcarving with village artisans · A$50 per person','Private room for one at Palm Garden · A$125 a night, 4 nights A$500','Private room for one at TIA · from A$475 a night, 3 nights from A$1,425']],
  ['Price notes',['Per person, twin or double share, minimum 2 guests, excluding international flights','Valid for departures March – July 2027, subject to availability','Public holidays (e.g. 30 April – 2 May) may attract a surcharge','Ocean-view and club room upgrades on request']],
  ['Travelling well',['No prior cooking experience required; every class and workshop is privately guided','Light, breathable clothing and comfortable shoes for kitchens, farms and the ride','Please share dietary requirements or allergies when booking','The sequence may adjust around weather or conditions, to protect the dining and resort experience']]];
