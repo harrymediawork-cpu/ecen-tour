@@ -332,6 +332,15 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 .pk-hi li{border-top:1px solid var(--rule);padding:9px 0;font-size:16px;line-height:1.4}
 .pk.dark .pk-hi li{border-top-color:rgba(245,242,234,.25);color:#F5F2EA}
 .pk .desc{flex:none}.pk .price{margin-top:auto!important}.pk-hi{margin-bottom:22px}
+/* Optional add-ons */
+.extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:clamp(32px,4vw,52px)}
+.extras article{display:flex;flex-direction:column}
+.extras .ph{width:100%;height:clamp(260px,29vw,400px);object-fit:cover}
+.extras h3{font-size:clamp(26px,2.5vw,34px);margin:26px 0 12px}
+.extras p{color:var(--muted)}
+.extras .addon{margin-top:auto;color:var(--label)}
+.extras p:not(.addon){margin-bottom:22px}
+@media(max-width:700px){.extras{grid-template-columns:minmax(0,1fr);gap:44px}}
 </style>
 </head>
 <body>
@@ -383,14 +392,19 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
  </div>
 </div></section>
 
-<section class="band"><div class="wrap rest fade">
- <div class="media"><img class="ph" src="img/camthanh.jpg" alt="Basket boats drifting beside the water-coconut forest, seen from above" loading="lazy"></div>
- <div>
-  <p class="kicker">The pause</p>
-  <h2 style="font-size:clamp(32px,3.6vw,46px)">A quiet return <i>to nature</i></h2>
-  <p class="lead" style="margin-top:18px">Between the flavours, the journey falls silent on purpose. Let the sea set the pace of your afternoon, and rest in spa rituals scented with the same herbs you cooked with that morning.</p>
-  <p class="lead" style="margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,1.8vw,24px);color:var(--accent)">Nothing to do, nowhere to be. Just breathe.</p>
-  <p class="addon"><b>Add-on</b> · A basket boat through the Cam Thanh water-coconut forest, A$70 per person</p>
+<section class="band" id="addons"><div class="wrap fade">
+ <p class="kicker">Optional add-ons</p>
+ <h2 style="font-size:clamp(32px,3.6vw,46px)">If you would like <i>a little more</i></h2>
+ <p class="lead" style="margin-top:18px">Two local afternoons you can add to either journey.</p>
+ <div class="extras">
+  <article><img class="ph" src="img/camthanh.jpg" alt="Basket boats drifting beside the water-coconut forest, seen from above" loading="lazy">
+   <h3>Drifting through <i>Cam Thanh</i></h3>
+   <p>Step into a round basket boat with a local fishing family and glide between the water-coconut palms. Try your hand at the fisherman’s life, then slow down with a fresh coconut while the river does the rest.</p>
+   <p class="addon"><b>A$70 per person</b> · about 1.5 hours</p></article>
+  <article><img class="ph" src="img/woodcarving.jpg" alt="Hands carving a design into wood with a chisel and mallet" loading="lazy" style="object-position:50% 42%">
+   <h3>The craft of <i>wood carving</i></h3>
+   <p>Sit down beside local village artisans, chisel in hand, and learn a craft passed down through generations. Feel how the wood answers each cut, and shape a small piece that is entirely your own.</p>
+   <p class="addon"><b>A$50 per person</b> · about 2 hours</p></article>
  </div>
 </div></section>
 
