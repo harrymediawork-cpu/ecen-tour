@@ -324,15 +324,10 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 .lux-grid figure:hover img{transform:scale(1.04)}
 .lux-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(0deg,rgba(14,24,19,.72),rgba(14,24,19,0));color:#F5F2EA;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 @media(max-width:700px){.lux-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}.lux-a{grid-row:auto}.lux-grid figure{height:clamp(240px,62vw,360px)}.lux-a{height:clamp(380px,110vw,520px)!important}}
-/* Itinerary: place, meals and rest */
+/* Itinerary: place */
 .pd p.pd-place{font-size:14.5px;font-weight:500;color:var(--label);margin:-4px 0 14px}
 .plan.dark .pd p.pd-place{color:#FCDEBE}
-.pd-m,.pd-r{position:relative;padding-left:18px}
-.pd-m::before,.pd-r::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:50%;background:#D9A441}
-.pd-r::before{background:#8FA876}
-.pd-key{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font-size:15px}
 .pd{padding-bottom:12px}.pd p{margin-bottom:15px}.pd p.pd-n{margin-bottom:4px}.pd b{font-size:13px;letter-spacing:.12em;margin-bottom:2px}
-@media(min-width:701px){.pl{gap:32px 48px}}
 .pk-hi{list-style:none;margin:20px 0 0;padding:0}
 .pk-hi li{border-top:1px solid var(--rule);padding:9px 0;font-size:16px;line-height:1.4}
 .pk.dark .pk-hi li{border-top-color:rgba(245,242,234,.25);color:#F5F2EA}
@@ -483,53 +478,33 @@ const pkHi=[['Romantic dinner on a bamboo raft',
 const pkTags=['Discovery &amp; local life','Total rest &amp; wellness'];
 document.getElementById('pks').innerHTML=pks.map(([s,n,r,sub,d,p],i)=>`<div class="pk fade ${i?'dark':''}"><div class="pk-media"><img class="ph" src="img/${s}" alt="" loading="lazy"><span class="pk-tag">${pkTags[i]}</span></div><div class="pk-body"><h3>${n}</h3><p class="rec">${r}</p><p class="sub">${sub}</p><p class="desc">${d}</p><ul class="pk-hi">${pkHi[i].map(x=>`<li>${x}</li>`).join('')}</ul><div class="price"><b>From, per person</b><span>${p}</span></div><div class="pk-ctas"><a class="btn pk-cta" href="#enquire" data-pk="${n.replace('&amp;','&')}">Request this journey</a><a class="pk-link" href="#plan-${i}">See the itinerary</a></div></div></div>`).join('');
 const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · Palm Garden Beach Resort &amp; Spa · from A$2,500',h:'Live it <i>like a local</i>',l:'For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, river and street food.',d:[
- ['Day 1','Arrive','Da Nang to Hoi An',[['On arrival','Private transfer from Da Nang Airport to your resort in Hoi An',''],
-  ['Afternoon','Welcome massage at the resort',''],
-  ['Until dinner','Rest by the pool or the beach','r'],
-  ['19:00 – 20:30','Dinner: Vietnamese set menu at the resort','m']]],
- ['Day 2','Hoi An by hand','Hoi An · Tra Que · Ancient Town',[['Morning','Breakfast at the resort','m'],
-  ['10:00 – 11:10','Hoi An banh mi making and traditional Vietnamese phin coffee workshop',''],
-  ['11:30 – 14:00','Tra Que herb village: gardening, cooking class and herbal foot massage, with garden lunch','m'],
-  ['14:00 – 16:30','Rest at the resort','r'],
-  ['16:30 – 18:00','Sunset cruise on the Thu Bon River, Hoi An',''],
-  ['18:00 – 19:30','Hoi An Ancient Town by lantern light',''],
-  ['19:30 – 21:00','Dinner at a local restaurant in Hoi An Ancient Town','m']]],
- ['Day 3','Hoi An after dark','Hoi An',[['Morning','Breakfast at the resort','m'],
-  ['Until 17:30','Free time at the resort or in Hoi An Ancient Town, lunch at your own choice','r'],
-  ['17:30 – 21:00','Hoi An street food tour by scooter, dinner included','m']]],
- ['Day 4','Herbs &amp; river','Hoi An countryside',[['Early morning','Breakfast at the resort','m'],
-  ['08:00 – 12:00','Herbal healing at An Farm: detox ritual, herbal massage and farm-to-table lunch','m'],
-  ['Afternoon','Rest at the resort','r'],
-  ['18:30 – 20:30','Romantic dinner on a bamboo raft in the Hoi An countryside','m']]],
- ['Day 5','Farewell','Hoi An to Da Nang',[['Morning','Breakfast at the resort','m'],
-  ['Until departure','Leisure time at the resort','r'],
-  ['Departure','Private transfer to Da Nang Airport','']]]],
+ ['Day 1','Arrive','Hoi An',[['Afternoon','Welcome massage'],
+  ['19:00','Vietnamese set dinner']]],
+ ['Day 2','Hoi An by hand','Hoi An · Tra Que',[['10:00','Hoi An banh mi and phin coffee workshop'],
+  ['11:30','Tra Que cooking class and garden lunch'],
+  ['16:30','Sunset cruise on the Thu Bon River'],
+  ['18:00','Ancient Town by lantern light, then dinner']]],
+ ['Day 3','Hoi An after dark','Hoi An',[['Daytime','Free to explore Hoi An'],
+  ['17:30','Street food tour by scooter, with dinner']]],
+ ['Day 4','Herbs &amp; river','Hoi An countryside',[['08:00','Herbal healing and farm-to-table lunch'],
+  ['18:30','Romantic dinner on a bamboo raft']]],
+ ['Day 5','Farewell','Hoi An',[['Morning','A slow farewell to Hoi An']]]],
  f:''},
  {n:'Quiet Luxury',k:'4 days, 3 nights · TIA Wellness Resort · from A$3,200',h:'Exceptional, <i>unhurried</i>',l:'For those who want to switch off completely: a private pool villa, two spa rituals a day, yoga and breathwork, with the very best of Hoi An woven in.',d:[
- ['Day 1','Arrive in stillness','Da Nang',[['On arrival','Private transfer to your pool villa at TIA Wellness Resort',''],
-  ['Until dinner','Rest in your villa, all-day breakfast and wellness mini bar','r'],
-  ['18:00 – 19:00','Gentle Hatha yoga (optional)',''],
-  ['19:00 – 20:15','Dinner at the resort','m'],
-  ['20:30','Evening spa ritual','']]],
- ['Day 2','The essence of Hoi An','Hoi An by day · Da Nang by night',[['07:00 – 08:00','Sunrise Vinyasa yoga (optional)',''],
-  ['08:15 – 08:55','Morning spa ritual, then breakfast','m'],
-  ['10:00 – 11:10','Hoi An banh mi making and traditional Vietnamese phin coffee workshop',''],
-  ['11:30 – 14:00','Tra Que herb village, Hoi An: gardening, cooking class and herbal foot massage, with garden lunch','m'],
-  ['Afternoon','Rest in your villa','r'],
-  ['18:30 – 19:45','Dinner at the resort','m'],
-  ['20:00','Evening spa ritual','']]],
- ['Day 3','Breath &amp; rice fields','Da Nang morning · Hoi An afternoon and evening',[['07:00 – 08:00','Vinyasa yoga (optional)',''],
-  ['09:30 – 10:15','Guided breathwork (optional)',''],
-  ['10:30 – 11:10','Morning spa ritual',''],
-  ['Until 13:30','Late breakfast, private pool and beach','r'],
-  ['13:30 – 17:00','Vintage Vespa through Hoi An’s villages at sunset, with snacks and drinks',''],
-  ['18:00 – 19:30','Fine dining dinner in Hoi An','m'],
-  ['20:30','Evening spa ritual back at the resort','']]],
- ['Day 4','A last ritual','Da Nang',[['Morning','Final spa ritual, yoga or breathwork as you wish',''],
-  ['Until departure','All-day breakfast and villa time','r'],
-  ['Departure','Private transfer to Da Nang Airport','']]]],
+ ['Day 1','Arrive in stillness','Da Nang',[['Afternoon','Your private pool villa by the sea'],
+  ['18:00','Gentle Hatha yoga, then dinner'],
+  ['20:30','Evening spa ritual']]],
+ ['Day 2','The essence of Hoi An','Hoi An · Tra Que',[['07:00','Sunrise yoga and morning spa ritual'],
+  ['10:00','Hoi An banh mi and phin coffee workshop'],
+  ['11:30','Tra Que cooking class and garden lunch'],
+  ['18:30','Dinner, then evening spa ritual']]],
+ ['Day 3','Breath &amp; rice fields','Da Nang · Hoi An',[['07:00','Yoga, breathwork and morning spa ritual'],
+  ['13:30','Vintage Vespa to the villages at sunset'],
+  ['18:00','Fine dining dinner in Hoi An'],
+  ['20:30','Evening spa ritual']]],
+ ['Day 4','A last ritual','Da Nang',[['Morning','Final spa ritual, yoga or breathwork']]]],
  f:'Yoga and breathwork are optional. The resort also hosts calming group sessions on selected evenings.'}];
-document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}" id="plan-${i}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><p class="pd-key"><span class="pd-m">Meal included</span><span class="pd-r">Time to rest</span></p><p class="swipe">Swipe through the days</p><div class="pl" style="--n:${p.d.length>4?3:2}">${p.d.map(([n,t,pl,it])=>`<div class="pd"><p class="pd-n">${n}</p><h4>${t}</h4><p class="pd-place">${pl}</p>${it.map(([tm,x,k])=>`<p class="${k?'pd-'+k:''}"><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div>${p.f?`<p class="pl-foot">${p.f}</p>`:''}</div>`).join('');
+document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}" id="plan-${i}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><p class="swipe">Swipe through the days</p><div class="pl" style="--n:${p.d.length}">${p.d.map(([n,t,pl,it])=>`<div class="pd"><p class="pd-n">${n}</p><h4>${t}</h4><p class="pd-place">${pl}</p>${it.map(([tm,x])=>`<p><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div>${p.f?`<p class="pl-foot">${p.f}</p>`:''}</div>`).join('');
 const cols=[['Add-ons',['Available with both packages','Cam Thanh basket boat through the water-coconut forest · A$70 per person','Woodcarving with village artisans · A$50 per person','Private room for one, instead of sharing · one full extra room per night, price on request','Sunset cruise and herbal healing come only with Explore &amp; Experience; the pool villa and daily spa rituals only with Quiet Luxury']],
  ['Price notes',['Per person, twin or double share, minimum 2 guests, excluding international flights','Valid for departures March – July 2027, subject to availability','Public holidays (e.g. 30 April – 2 May) may attract a surcharge','Ocean-view and club room upgrades on request.']],
  ['Travelling well',['No prior cooking experience required; every class and workshop is privately guided','Light, breathable clothing and comfortable shoes for kitchens, farms and the ride','Please share dietary requirements or allergies when booking','The sequence may adjust around weather or conditions, to protect the dining and resort experience']]];
