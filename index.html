@@ -395,7 +395,7 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 <section class="band" id="addons"><div class="wrap fade">
  <p class="kicker">Optional add-ons</p>
  <h2 style="font-size:clamp(32px,3.6vw,46px)">If you would like <i>a little more</i></h2>
- <p class="lead" style="margin-top:18px">Two local afternoons you can add to either journey.</p>
+ <p class="lead" style="margin-top:18px">Two local afternoons you can add to either journey. Decide before you travel or on the day: if there is space, we book it for you, and you pay in Vietnam by card or cash.</p>
  <div class="extras">
   <article><img class="ph" src="img/camthanh.jpg" alt="Basket boats drifting beside the water-coconut forest, seen from above" loading="lazy">
    <h3>Drifting through <i>Cam Thanh</i></h3>
@@ -415,7 +415,7 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
   <p class="lead" style="max-width:42ch">Two journeys, two different feelings. Choose the one that speaks to you.</p>
  </div>
  <div class="pks two" id="pks"></div>
- <p class="note">Per person, twin or double share, minimum 2 guests, excluding international flights. Valid for departures March – July 2027, subject to availability.</p>
+ <p class="note">Per person, twin or double share, minimum 2 guests, excluding international flights. Parties of three share a triple room, or a room with an extra bed or sofa bed. Departures January – December 2027, subject to availability; the best weather is from March to July.</p>
  <div id="plans"></div>
 </div></section>
 
@@ -427,7 +427,7 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
   <label>Email<input id="email" type="email" autocomplete="email" required></label>
   <label>Phone<input id="phone" type="tel" autocomplete="tel"></label>
   <label>Package<select id="pkgsel"><option>Explore &amp; Experience</option><option>Quiet Luxury</option><option>Not sure yet</option></select></label>
-  <label>Preferred month<select id="month"><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>Flexible</option></select></label>
+  <label>Preferred month<select id="month"><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option><option>December 2027</option><option>Flexible</option></select></label>
   <label>Guests<input id="guests" type="number" min="2" value="2" inputmode="numeric"></label>
   <label class="full">Anything we should know?<textarea id="msg" placeholder="Dietary needs, favourite flavours, celebrations, flight times"></textarea></label>
   <p class="err" id="err" role="alert"></p>
@@ -475,7 +475,7 @@ const chs=[
 document.getElementById('chs').innerHTML=chs.map(([s,n,h,p,m,s2],i)=>`<article class="ch fade ${i%2?'flip':''}"><div class="media${s2?' duo':''}"><img class="ph" src="img/${s}" alt="" loading="lazy">${s2?`<img class="ph" src="img/${s2}" alt="The lantern-lit lounge of the private river boat" loading="lazy">`:''}</div><div><p class="no">${n}</p><h3>${h}</h3><p class="lead">${p}</p></div></article>`).join('')+
  `<div class="wide fade"><div class="frame"><img src="img/lanterns-night.jpg" alt="Hoi An Ancient Town at night, lantern boats beneath the bridge" style="object-position:50% 78%" loading="lazy"><div class="cap"><p class="kicker">Hoi An by night</p><h3 style="font-size:clamp(28px,3.2vw,44px);margin:6px 0 12px">An evening in <i>lantern light</i></h3><p class="lead">After the sunset cruise, an unhurried walk through the glowing streets of Hoi An Ancient Town as the river fills with lanterns.</p></div></div></div>`;
 const pks=[['stay-1.jpg','Explore &amp; Experience','For the curious and the outdoorsy','5 days, 4 nights · Palm Garden Beach Resort &amp; Spa','Five days to live Hoi An the way its people do. Make banh mi and phin coffee by hand, cook in a village garden, drift down the river at sunset, slip into the alleys after dark, and end the journey with dinner on a bamboo raft.','A$2,500'],
- ['stay-3.jpg','Quiet Luxury','For those ready to switch off completely','4 days, 3 nights · TIA Wellness Resort','Four days that ask nothing of you. Wake in your own pool villa and let two spa rituals a day, yoga and breathwork slow you down, stepping out only for Hoi An’s finest moments: bread made by hand, a garden lunch in Tra Que, the rice fields at sunset.','A$3,200']];
+ ['stay-3.jpg','Quiet Luxury','For those ready to switch off completely','4 days, 3 nights · TIA Wellness Resort','Four days that ask nothing of you. Wake in your own pool villa and let daily spa rituals, yoga and breathwork slow you down, stepping out only for Hoi An’s finest moments: bread made by hand, a garden lunch in Tra Que, the rice fields at sunset.','A$3,200']];
 const pkHi=[['Romantic dinner on a bamboo raft',
  'Street food tour in the alleyways',
  'Hoi An banh mi and traditional phin coffee workshop',
@@ -487,7 +487,7 @@ const pkHi=[['Romantic dinner on a bamboo raft',
  'Cooking class in Tra Que, the organic vegetable village',
  'An elegant riverside dinner overlooking Hoi An Ancient Town',
  'Private pool villa by the sea in Da Nang',
- 'Two spa rituals a day, with yoga and breathwork']];
+ 'Daily spa rituals, with yoga and breathwork']];
 const pkTags=['Discovery &amp; local life','Total rest &amp; wellness'];
 document.getElementById('pks').innerHTML=pks.map(([s,n,r,sub,d,p],i)=>`<div class="pk fade ${i?'dark':''}"><div class="pk-media"><img class="ph" src="img/${s}" alt="" loading="lazy"><span class="pk-tag">${pkTags[i]}</span></div><div class="pk-body"><h3>${n}</h3><p class="rec">${r}</p><p class="sub">${sub}</p><p class="desc">${d}</p><ul class="pk-hi">${pkHi[i].map(x=>`<li>${x}</li>`).join('')}</ul><div class="price"><b>From, per person</b><span>${p}</span></div><div class="pk-ctas"><a class="btn pk-cta" href="#enquire" data-pk="${n.replace('&amp;','&')}">Request this journey</a><a class="pk-link" href="#plan-${i}">See the itinerary</a></div></div></div>`).join('');
 const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · Palm Garden Beach Resort &amp; Spa · from A$2,500',h:'Live it <i>like a local</i>',l:'For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, river and street food.',d:[
@@ -503,24 +503,26 @@ const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · Palm Garden Be
   ['18:30','Romantic dinner on a bamboo raft']]],
  ['Day 5','Farewell','Hoi An',[['Morning','A slow farewell to Hoi An']]]],
  f:''},
- {n:'Quiet Luxury',k:'4 days, 3 nights · TIA Wellness Resort · from A$3,200',h:'Exceptional, <i>unhurried</i>',l:'For those who want to switch off completely: a private pool villa, two spa rituals a day, yoga and breathwork, with the very best of Hoi An woven in.',d:[
+ {n:'Quiet Luxury',k:'4 days, 3 nights · TIA Wellness Resort · from A$3,200',h:'Exceptional, <i>unhurried</i>',l:'For those who want to switch off completely: a private pool villa, daily spa rituals, yoga and breathwork, with the very best of Hoi An woven in.',d:[
  ['Day 1','Arrive in stillness','Da Nang',[['Afternoon','Your private pool villa by the sea'],
-  ['18:00','Gentle Hatha yoga, then dinner'],
+  ['18:00','Hatha yoga, then dinner at the resort'],
   ['20:30','Evening spa ritual']]],
  ['Day 2','The essence of Hoi An','Hoi An · Tra Que',[['07:00','Sunrise yoga and morning spa ritual'],
   ['10:00','Hoi An banh mi and phin coffee workshop'],
   ['11:30','Tra Que cooking class and garden lunch'],
-  ['18:30','Dinner, then evening spa ritual']]],
+  ['18:30','Dinner at the resort or in your villa'],
+  ['20:00','Evening spa ritual']]],
  ['Day 3','Breath &amp; rice fields','Da Nang · Hoi An',[['07:00','Yoga, breathwork and morning spa ritual'],
-  ['13:30','Vintage Vespa to the villages at sunset'],
-  ['18:00','Riverside table for dinner, across from the Japanese Bridge'],
-  ['20:30','Evening spa ritual']]],
+  ['13:30','Vintage Vespa through the villages'],
+  ['18:00','Sunset over the rice fields'],
+  ['18:30','Riverside table for dinner, across from the Japanese Bridge'],
+  ['20:00','Guided walk through the Ancient Town']]],
  ['Day 4','A last ritual','Da Nang',[['Morning','Final spa ritual, yoga or breathwork']]]],
  f:'Yoga and breathwork are optional. The resort also hosts calming group sessions on selected evenings.'}];
 document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="plan fade ${i?'dark':''}" id="plan-${i}"><div class="plan-head"><div><p class="kicker">${p.n} · ${p.k}</p><h3>${p.h}</h3></div><p class="lead">${p.l}</p></div><p class="swipe">Swipe through the days</p><div class="pl" style="--n:${p.d.length}">${p.d.map(([n,t,pl,it])=>`<div class="pd"><p class="pd-n">${n}</p><h4>${t}</h4><p class="pd-place">${pl}</p>${it.map(([tm,x])=>`<p><b>${tm}</b>${x}</p>`).join('')}</div>`).join('')}</div>${p.f?`<p class="pl-foot">${p.f}</p>`:''}</div>`).join('');
-const cols=[['Add-ons',['Available with both packages','Cam Thanh basket boat through the water-coconut forest · A$70 per person','Woodcarving with village artisans · A$50 per person','Private room for one at Palm Garden · A$125 a night, 4 nights A$500','Private room for one at TIA · from A$475 a night, 3 nights from A$1,425']],
- ['Price notes',['Per person, twin or double share, minimum 2 guests, excluding international flights','Valid for departures March – July 2027, subject to availability','Public holidays (e.g. 30 April – 2 May) may attract a surcharge','Ocean-view and club room upgrades on request']],
- ['Travelling well',['No prior cooking experience required; every class and workshop is privately guided','Light, breathable clothing and comfortable shoes for kitchens, farms and the ride','Please share dietary requirements or allergies when booking','The sequence may adjust around weather or conditions, to protect the dining and resort experience']]];
+const cols=[['Add-ons',['Available with both packages','Cam Thanh basket boat through the water-coconut forest · A$70 per person','Woodcarving with village artisans · A$50 per person','Private room for one at Palm Garden · A$125 a night, 4 nights A$500','Private room for one at TIA · from A$475 a night, 3 nights from A$1,425','Decide on the day if you like: add-ons depend on availability, paid in Vietnam by card or cash']],
+ ['Price notes',['Per person, twin or double share, minimum 2 guests, excluding international flights','Departures January – December 2027, subject to availability','Parties of three share a triple room, or a room with an extra bed or sofa bed','Public holidays and peak dates (e.g. Tet, 30 April – 2 May) may attract a surcharge','Ocean-view and club room upgrades on request']],
+ ['Travelling well',['No prior cooking experience required; every class and workshop is privately guided','Light, breathable clothing and comfortable shoes for kitchens, farms and the ride','Best weather March – July; rainy season September – December','Please share dietary requirements or allergies when booking','The sequence may adjust around weather or conditions, to protect the dining and resort experience']]];
 document.getElementById('cols').innerHTML=cols.map(([h,l])=>`<div class="fade"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 document.querySelectorAll('[data-pk]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('pkgsel').value=a.dataset.pk}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
