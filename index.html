@@ -483,14 +483,14 @@ const pkHi=[['Romantic dinner on a bamboo raft',
  'Cooking class in Tra Que, the organic vegetable village',
  'Sunset cruise and lantern-lit Hoi An Ancient Town',
  'Herbal healing on a countryside farm',
- '<b>All Meals Inclusive</b>'],
+ '<b>Daily breakfast and dinner, selected lunches</b>'],
  ['Vintage Vespa to the villages at sunset',
  'Vietnamese baguette workshop',
  'Cooking class in Tra Que, the organic vegetable village',
  'An elegant riverside dinner overlooking Hoi An Ancient Town',
  'Private pool villa by the sea in Da Nang',
  'Daily spa rituals, with yoga and breathwork',
- '<b>All Meals Inclusive</b>']];
+ '<b>Daily breakfast and dinner, selected lunches</b>']];
 const pkTags=['Discovery &amp; local life','Total rest &amp; wellness'];
 document.getElementById('pks').innerHTML=pks.map(([s,n,r,sub,d,p],i)=>`<div class="pk fade ${i?'dark':''}"><div class="pk-media"><img class="ph" src="img/${s}" alt="" loading="lazy"><span class="pk-tag">${pkTags[i]}</span></div><div class="pk-body"><h3>${n}</h3><p class="rec">${r}</p><p class="sub">${sub}</p><p class="desc">${d}</p><ul class="pk-hi">${pkHi[i].map(x=>`<li>${x}</li>`).join('')}</ul><div class="price"><b>From, per person</b><span>${p}</span></div><div class="pk-ctas"><a class="btn pk-cta" href="#enquire" data-pk="${n.replace('&amp;','&')}">Request this journey</a><a class="pk-link" href="#plan-${i}">See the itinerary</a></div></div></div>`).join('');
 const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · Palm Garden Beach Resort &amp; Spa · from A$2,500',h:'Live it <i>like a local</i>',l:'For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, river and street food.',d:[
