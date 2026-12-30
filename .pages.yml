@@ -1,0 +1,464 @@
+media:
+  input: img
+  output: /img
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 3MB
+
+content:
+  - name: promotions
+    label: 'Khuyến mãi'
+    type: file
+    path: content/promotions.json
+    fields:
+      - name: items
+        label: 'Các chương trình'
+        type: object
+        description: "Trang chỉ hiện một chương trình: cái đầu tiên đang bật và còn trong thời hạn."
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: enabled
+            label: 'Bật chương trình này'
+            type: boolean
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            required: true
+          - name: text
+            label: 'Mô tả ngắn (một câu)'
+            type: string
+          - name: start
+            label: 'Ngày bắt đầu'
+            type: date
+          - name: end
+            label: 'Ngày kết thúc (hiện hết ngày này)'
+            type: date
+          - name: button_text
+            label: 'Chữ trên nút'
+            type: string
+          - name: button_link
+            label: 'Bấm nút sẽ đến'
+            type: select
+            options:
+              values:
+                - value: enquire
+                  label: Form yêu cầu báo giá
+                - value: packages
+                  label: Các gói tour
+                - value: addons
+                  label: Dịch vụ thêm
+                - value: contact
+                  label: Liên hệ
+  - name: packages
+    label: 'Gói tour, giá và lịch trình'
+    type: file
+    path: content/packages.json
+    fields:
+      - name: items
+        label: 'Các gói'
+        type: object
+        list:
+          min: 1
+          max: 4
+          collapsible:
+            collapsed: true
+            summary: "{index}. {name} · {price}"
+        fields:
+          - name: name
+            label: 'Tên gói'
+            type: string
+            required: true
+          - name: price
+            label: 'Giá mỗi người'
+            type: string
+            description: "Ví dụ A$2,500. Giá tự cập nhật ở mọi chỗ trên trang."
+            required: true
+          - name: tag
+            label: 'Nhãn trên ảnh'
+            type: string
+          - name: duration_stay
+            label: 'Thời gian và nơi ở'
+            type: string
+          - name: audience
+            label: 'Dành cho ai'
+            type: string
+          - name: description
+            label: 'Mô tả'
+            type: text
+          - name: image
+            label: 'Ảnh'
+            type: image
+            required: true
+          - name: highlights
+            label: 'Điểm nổi bật'
+            type: string
+            list: true
+          - name: itinerary_title
+            label: 'Tiêu đề lịch trình'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: itinerary_intro
+            label: 'Giới thiệu lịch trình'
+            type: text
+          - name: days
+            label: 'Lịch trình từng ngày'
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{day}: {title}"
+            fields:
+              - name: day
+                label: 'Ngày (Day 1, Day 2...)'
+                type: string
+              - name: title
+                label: 'Tiêu đề'
+                type: string
+              - name: place
+                label: 'Địa điểm'
+                type: string
+              - name: activities
+                label: 'Hoạt động'
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{time} · {text}"
+                fields:
+                  - name: time
+                    label: 'Giờ'
+                    type: string
+                  - name: text
+                    label: 'Hoạt động'
+                    type: string
+          - name: itinerary_note
+            label: 'Ghi chú cuối lịch trình'
+            type: text
+  - name: workshops
+    label: 'Workshop và trải nghiệm'
+    type: file
+    path: content/workshops.json
+    fields:
+      - name: items
+        label: 'Các trải nghiệm'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+            required: true
+          - name: place
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: text
+            label: 'Mô tả'
+            type: text
+          - name: image
+            label: 'Ảnh'
+            type: image
+            required: true
+          - name: image2
+            label: 'Ảnh thứ hai (không bắt buộc)'
+            type: image
+          - name: image2_alt
+            label: 'Mô tả ảnh thứ hai'
+            type: string
+  - name: addons
+    label: 'Dịch vụ thêm'
+    type: file
+    path: content/addons.json
+    fields:
+      - name: items
+        label: 'Các dịch vụ'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title} · {price}"
+        fields:
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+            required: true
+          - name: price
+            label: 'Giá'
+            type: string
+            required: true
+          - name: duration
+            label: 'Thời lượng'
+            type: string
+          - name: text
+            label: 'Mô tả'
+            type: text
+          - name: short_name
+            label: 'Tên ngắn trong bảng giá cuối trang'
+            type: string
+          - name: image
+            label: 'Ảnh'
+            type: image
+            required: true
+          - name: image_alt
+            label: 'Mô tả ảnh'
+            type: string
+          - name: image_position
+            label: 'Vị trí cắt ảnh'
+            type: string
+            description: "Nâng cao, có thể để trống. Ví dụ 50% 42%."
+  - name: page
+    label: 'Chữ và ảnh các phần khác'
+    type: file
+    path: content/page.json
+    fields:
+      - name: hero
+        label: 'Đầu trang'
+        type: object
+        fields:
+          - name: kicker
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: text
+            label: 'Nội dung'
+            type: text
+          - name: image
+            label: 'Ảnh'
+            type: image
+            required: true
+          - name: image_mobile
+            label: 'Ảnh cho điện thoại'
+            type: image
+            description: "Để trống thì dùng ảnh chính."
+      - name: stay
+        label: 'Nơi ở và spa'
+        type: object
+        fields:
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: text
+            label: 'Nội dung'
+            type: text
+          - name: photos
+            label: 'Ba ảnh'
+            type: object
+            list:
+              min: 3
+              max: 3
+              collapsible:
+                collapsed: true
+                summary: "{index}. {caption}"
+            fields:
+              - name: image
+                label: 'Ảnh'
+                type: image
+                required: true
+              - name: caption
+                label: 'Chú thích'
+                type: string
+              - name: alt
+                label: 'Mô tả ảnh'
+                type: string
+      - name: quote
+        label: 'Câu trích giữa trang'
+        type: object
+        fields:
+          - name: text
+            label: 'Nội dung'
+            type: text
+      - name: kitchens
+        label: 'Tiêu đề phần workshop'
+        type: object
+        fields:
+          - name: kicker
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+      - name: lantern
+        label: 'Ảnh lớn đèn lồng'
+        type: object
+        fields:
+          - name: kicker
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: text
+            label: 'Nội dung'
+            type: text
+          - name: image
+            label: 'Ảnh'
+            type: image
+            required: true
+      - name: hosts
+        label: 'Phần Your hosts'
+        type: object
+        fields:
+          - name: kicker
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: items
+            label: 'Các ý'
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - name: title
+                label: 'Tiêu đề'
+                type: string
+              - name: text
+                label: 'Nội dung'
+                type: text
+      - name: addons
+        label: 'Tiêu đề phần dịch vụ thêm'
+        type: object
+        fields:
+          - name: kicker
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: text
+            label: 'Nội dung'
+            type: text
+      - name: packages
+        label: 'Tiêu đề phần gói tour'
+        type: object
+        fields:
+          - name: kicker
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: text
+            label: 'Nội dung'
+            type: text
+          - name: note
+            label: 'Ghi chú'
+            type: text
+      - name: enquiry
+        label: 'Form yêu cầu báo giá'
+        type: object
+        fields:
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: text
+            label: 'Nội dung'
+            type: text
+          - name: months
+            label: 'Các tháng để khách chọn'
+            type: string
+            list: true
+      - name: details
+        label: 'Tiêu đề phần thông tin chi tiết'
+        type: object
+        fields:
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+      - name: contact
+        label: 'Phần liên hệ'
+        type: object
+        fields:
+          - name: kicker
+            label: 'Dòng chữ nhỏ phía trên'
+            type: string
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+            description: "Đặt chữ giữa hai dấu * để in nghiêng, ví dụ *Indulge*."
+          - name: text
+            label: 'Nội dung'
+            type: text
+      - name: footer
+        label: 'Chân trang'
+        type: object
+        fields:
+          - name: text
+            label: 'Nội dung'
+            type: text
+      - name: seo
+        label: 'Hiển thị trên Google'
+        type: object
+        fields:
+          - name: title
+            label: 'Tên trang'
+            type: string
+          - name: description
+            label: 'Mô tả trang'
+            type: text
+  - name: details
+    label: 'Thông tin chi tiết cuối trang'
+    type: file
+    path: content/details.json
+    fields:
+      - name: columns
+        label: 'Các cột'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: 'Tiêu đề'
+            type: string
+          - name: show_addon_prices
+            label: 'Tự chèn giá dịch vụ thêm'
+            type: boolean
+          - name: lines
+            label: 'Các dòng'
+            type: string
+            list: true
+  - name: settings
+    label: 'Liên hệ và Google Analytics'
+    type: file
+    path: content/settings.json
+    fields:
+      - name: email
+        label: 'Email nhận yêu cầu'
+        type: string
+        required: true
+      - name: phone
+        label: 'Số điện thoại hiển thị'
+        type: string
+        required: true
+      - name: phone_link
+        label: 'Số để bấm gọi'
+        type: string
+        description: "Có mã quốc gia, không khoảng trắng. Ví dụ +61489313513."
+        required: true
+      - name: ga_id
+        label: 'Mã Google Analytics'
+        type: string
+        description: "Dạng G-XXXXXXXXXX. Để trống là tắt."

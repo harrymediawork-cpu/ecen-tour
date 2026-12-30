@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "enabled": false,
+      "title": "Sample offer: write your headline here",
+      "text": "One short sentence about the offer.",
+      "button_text": "Request a quotation",
+      "button_link": "enquire",
+      "start": "2027-01-01",
+      "end": "2027-01-31"
+    }
+  ]
+}

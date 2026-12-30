@@ -1,0 +1,106 @@
+{
+  "hero": {
+    "kicker": "A private culinary retreat · Hoi An & Da Nang",
+    "title": "Culinary, Breathe & *Indulge*",
+    "text": "Spend a few days living the way locals do in Da Nang and Hoi An. Taste the dishes this coast is known for, cook them beside the people who grew up with them, bake your own Vietnamese baguette, and let the days move slowly enough to feel it all.",
+    "image": "/img/hero-pool.jpg",
+    "image_mobile": "/img/hero-pool-m.jpg"
+  },
+  "stay": {
+    "title": "Wake by the sea, *unwind in the spa*",
+    "text": "Stay right on the beach, in a resort chosen for its comfort and its calm. Your spa time, your table and your transfers are arranged before you arrive, and every class is privately guided. All that is left for you is to enjoy it.",
+    "photos": [
+      {
+        "image": "/img/spa.jpg",
+        "caption": "Spa rituals",
+        "alt": "A guest receiving a massage in an open-air spa pavilion facing the sea"
+      },
+      {
+        "image": "/img/stay-3.jpg",
+        "caption": "TIA Wellness Resort · Quiet Luxury",
+        "alt": "TIA Wellness Resort pool and beach framed by palm trees"
+      },
+      {
+        "image": "/img/stay-1.jpg",
+        "caption": "Palm Garden Beach Resort & Spa · Explore & Experience",
+        "alt": "Palm Garden Beach Resort from above, pool, villas and palm gardens by the sea"
+      }
+    ]
+  },
+  "quote": {
+    "text": "Some journeys are seen. This one is *tasted, kneaded and shared*, one kitchen at a time."
+  },
+  "kitchens": {
+    "kicker": "The kitchens",
+    "title": "Where the flavours *begin*"
+  },
+  "lantern": {
+    "image": "/img/lanterns-night.jpg",
+    "kicker": "Hoi An by night",
+    "title": "An evening in *lantern light*",
+    "text": "After the sunset cruise, an unhurried walk through the glowing streets of Hoi An Ancient Town as the river fills with lanterns."
+  },
+  "hosts": {
+    "kicker": "Your hosts",
+    "title": "Real local life, *beautifully looked after*",
+    "items": [
+      {
+        "title": "The soul of the place",
+        "text": "Go beyond the postcard, into the gardens and kitchens where Hoi An still keeps its oldest flavours alive."
+      },
+      {
+        "title": "Moments made yours",
+        "text": "Every experience is hosted privately and never hurried, so what begins as a lesson becomes a memory you carry home."
+      },
+      {
+        "title": "The art of being cared for",
+        "text": "Return each evening to the calm of the sea, where every detail has been considered and nothing is asked of you."
+      }
+    ]
+  },
+  "addons": {
+    "kicker": "Optional add-ons",
+    "title": "If you would like *a little more*",
+    "text": "Two local afternoons you can add to either journey. Decide before you travel or on the day: if there is space, we book it for you, and you pay in Vietnam by card or cash."
+  },
+  "packages": {
+    "kicker": "Two journeys",
+    "title": "Which traveller *are you?*",
+    "text": "Two journeys, two different feelings. Choose the one that speaks to you.",
+    "note": "Per person, twin or double share, minimum 2 guests, excluding international flights. Parties of three share a triple room, or a room with an extra bed or sofa bed. Departures January – December 2027, subject to availability; the best weather is from March to July."
+  },
+  "enquiry": {
+    "title": "Let us set *your table*",
+    "text": "Tell us when you would like to travel and how you like to cook and rest. We will reply with the full itinerary and a tailored quotation for your dates and flights.",
+    "months": [
+      "January 2027",
+      "February 2027",
+      "March 2027",
+      "April 2027",
+      "May 2027",
+      "June 2027",
+      "July 2027",
+      "August 2027",
+      "September 2027",
+      "October 2027",
+      "November 2027",
+      "December 2027",
+      "Flexible"
+    ]
+  },
+  "details": {
+    "title": "Everything, *quietly taken care of*"
+  },
+  "contact": {
+    "kicker": "Contact us",
+    "title": "We would love *to hear from you*",
+    "text": "Questions about the journey, dates or dietary needs? Write or call, and our team will reply personally."
+  },
+  "footer": {
+    "text": "Exterra Hospitality · Culinary, Breathe & Indulge · Da Nang · Hoi An · 4–5 days"
+  },
+  "seo": {
+    "title": "Culinary, Breathe & Indulge — Central Vietnam",
+    "description": ""
+  }
+}

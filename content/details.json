@@ -1,0 +1,36 @@
+{
+  "columns": [
+    {
+      "title": "Add-ons",
+      "show_addon_prices": true,
+      "lines": [
+        "Available with both packages",
+        "Private room for one at Palm Garden · A$84 a night, 4 nights A$336",
+        "Private room for one at TIA · from A$315 a night, 3 nights from A$945",
+        "Decide on the day if you like: add-ons depend on availability, paid in Vietnam by card or cash"
+      ]
+    },
+    {
+      "title": "Price notes",
+      "show_addon_prices": false,
+      "lines": [
+        "Per person, twin or double share, minimum 2 guests, excluding international flights",
+        "Departures January – December 2027, subject to availability",
+        "Parties of three share a triple room, or a room with an extra bed or sofa bed",
+        "Public holidays and peak dates (e.g. Tet, 30 April – 2 May) may attract a surcharge",
+        "Ocean-view and club room upgrades on request"
+      ]
+    },
+    {
+      "title": "Travelling well",
+      "show_addon_prices": false,
+      "lines": [
+        "No prior cooking experience required; every class and workshop is privately guided",
+        "Light, breathable clothing and comfortable shoes for kitchens, farms and the ride",
+        "Best weather March – July; rainy season September – December",
+        "Please share dietary requirements or allergies when booking",
+        "The sequence may adjust around weather or conditions, to protect the dining and resort experience"
+      ]
+    }
+  ]
+}

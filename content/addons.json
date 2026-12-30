@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "title": "Drifting through *Cam Thanh*",
+      "price": "A$70 per person",
+      "duration": "about 1.5 hours",
+      "text": "Step into a round basket boat with a local fishing family and glide between the water-coconut palms. Try your hand at the fisherman’s life, then slow down with a fresh coconut while the river does the rest.",
+      "short_name": "Cam Thanh basket boat through the water-coconut forest",
+      "image": "/img/camthanh.jpg",
+      "image_alt": "Basket boats drifting beside the water-coconut forest, seen from above",
+      "image_position": ""
+    },
+    {
+      "title": "The craft of *wood carving*",
+      "price": "A$50 per person",
+      "duration": "about 2 hours",
+      "text": "Every flood season, the rivers of Central Vietnam carry fallen wood down from the mountains and leave it along their banks. Local artisans gather it and carve it into something new. Pick up a chisel beside them, and give what the storm left behind a second life.",
+      "short_name": "Woodcarving with village artisans",
+      "image": "/img/woodcarving.jpg",
+      "image_alt": "Hands carving a design into wood with a chisel and mallet",
+      "image_position": "50% 42%"
+    }
+  ]
+}

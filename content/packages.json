@@ -1,0 +1,213 @@
+{
+  "items": [
+    {
+      "name": "Explore & Experience",
+      "tag": "Discovery & local life",
+      "price": "A$2,500",
+      "duration_stay": "5 days, 4 nights · Palm Garden Beach Resort & Spa",
+      "audience": "For the curious and the outdoorsy",
+      "description": "Five days to live Hoi An the way its people do. Make Vietnamese baguettes by hand, cook in a village garden, drift down the river at sunset, slip into the alleys after dark, and end the journey with dinner on a bamboo raft.",
+      "image": "/img/stay-1.jpg",
+      "highlights": [
+        "Romantic dinner on a bamboo raft",
+        "Street food tour in the alleyways",
+        "Vietnamese baguette workshop",
+        "Cooking class in Tra Que, the organic vegetable village",
+        "Sunset cruise and lantern-lit Hoi An Ancient Town",
+        "Herbal healing on a countryside farm",
+        "**Daily breakfast and dinner, selected lunches**"
+      ],
+      "itinerary_title": "Live it *like a local*",
+      "itinerary_intro": "For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, river and street food.",
+      "days": [
+        {
+          "day": "Day 1",
+          "title": "Arrive",
+          "place": "Hoi An",
+          "activities": [
+            {
+              "time": "Afternoon",
+              "text": "Welcome massage"
+            },
+            {
+              "time": "19:00",
+              "text": "Vietnamese set dinner"
+            }
+          ]
+        },
+        {
+          "day": "Day 2",
+          "title": "Hoi An by hand",
+          "place": "Hoi An · Tra Que",
+          "activities": [
+            {
+              "time": "10:00",
+              "text": "Vietnamese baguette workshop"
+            },
+            {
+              "time": "11:30",
+              "text": "Tra Que cooking class and garden lunch"
+            },
+            {
+              "time": "16:30",
+              "text": "Sunset cruise on the Thu Bon River"
+            },
+            {
+              "time": "18:00",
+              "text": "Ancient Town by lantern light, then dinner"
+            }
+          ]
+        },
+        {
+          "day": "Day 3",
+          "title": "Hoi An after dark",
+          "place": "Hoi An",
+          "activities": [
+            {
+              "time": "Daytime",
+              "text": "Free to explore Hoi An"
+            },
+            {
+              "time": "17:30",
+              "text": "Street food tour by scooter, with dinner"
+            }
+          ]
+        },
+        {
+          "day": "Day 4",
+          "title": "Herbs & river",
+          "place": "Hoi An countryside",
+          "activities": [
+            {
+              "time": "08:00",
+              "text": "Herbal healing and farm-to-table lunch"
+            },
+            {
+              "time": "18:30",
+              "text": "Romantic dinner on a bamboo raft"
+            }
+          ]
+        },
+        {
+          "day": "Day 5",
+          "title": "Farewell",
+          "place": "Hoi An",
+          "activities": [
+            {
+              "time": "Morning",
+              "text": "A slow farewell to Hoi An"
+            }
+          ]
+        }
+      ],
+      "itinerary_note": ""
+    },
+    {
+      "name": "Quiet Luxury",
+      "tag": "Total rest & wellness",
+      "price": "A$3,200",
+      "duration_stay": "4 days, 3 nights · TIA Wellness Resort",
+      "audience": "For those ready to switch off completely",
+      "description": "Four days that ask nothing of you. Wake in your own pool villa and let daily spa rituals, yoga and breathwork slow you down, stepping out only for Hoi An’s finest moments: bread made by hand, a garden lunch in Tra Que, the rice fields at sunset.",
+      "image": "/img/stay-3.jpg",
+      "highlights": [
+        "Vintage Vespa to the villages at sunset",
+        "Vietnamese baguette workshop",
+        "Cooking class in Tra Que, the organic vegetable village",
+        "An elegant riverside dinner overlooking Hoi An Ancient Town",
+        "Private pool villa by the sea in Da Nang",
+        "Daily spa rituals, with yoga and breathwork",
+        "**Daily breakfast and dinner, selected lunches**"
+      ],
+      "itinerary_title": "Exceptional, *unhurried*",
+      "itinerary_intro": "For those who want to switch off completely: a private pool villa, daily spa rituals, yoga and breathwork, with the very best of Hoi An woven in.",
+      "days": [
+        {
+          "day": "Day 1",
+          "title": "Arrive in stillness",
+          "place": "Da Nang",
+          "activities": [
+            {
+              "time": "Afternoon",
+              "text": "Your private pool villa by the sea"
+            },
+            {
+              "time": "18:00",
+              "text": "Hatha yoga, then dinner at the resort"
+            },
+            {
+              "time": "20:30",
+              "text": "Evening spa ritual"
+            }
+          ]
+        },
+        {
+          "day": "Day 2",
+          "title": "The essence of Hoi An",
+          "place": "Hoi An · Tra Que",
+          "activities": [
+            {
+              "time": "07:00",
+              "text": "Sunrise yoga"
+            },
+            {
+              "time": "10:00",
+              "text": "Vietnamese baguette workshop"
+            },
+            {
+              "time": "11:30",
+              "text": "Tra Que cooking class and garden lunch"
+            },
+            {
+              "time": "18:30",
+              "text": "Dinner at the resort or in your villa"
+            },
+            {
+              "time": "20:00",
+              "text": "Evening spa ritual"
+            }
+          ]
+        },
+        {
+          "day": "Day 3",
+          "title": "Breath & rice fields",
+          "place": "Da Nang · Hoi An",
+          "activities": [
+            {
+              "time": "07:00",
+              "text": "Yoga, breathwork and morning spa ritual"
+            },
+            {
+              "time": "13:30",
+              "text": "Vintage Vespa through the villages"
+            },
+            {
+              "time": "18:00",
+              "text": "Sunset over the rice fields"
+            },
+            {
+              "time": "18:30",
+              "text": "Riverside table for dinner, across from the Japanese Bridge"
+            },
+            {
+              "time": "20:00",
+              "text": "Guided walk through the Ancient Town"
+            }
+          ]
+        },
+        {
+          "day": "Day 4",
+          "title": "A last ritual",
+          "place": "Da Nang",
+          "activities": [
+            {
+              "time": "Morning",
+              "text": "Final spa ritual, yoga or breathwork"
+            }
+          ]
+        }
+      ],
+      "itinerary_note": "Yoga and breathwork are optional. The resort also hosts calming group sessions on selected evenings."
+    }
+  ]
+}

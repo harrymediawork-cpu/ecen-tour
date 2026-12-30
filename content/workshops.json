@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "title": "A Hoi An icon, *in your hands*",
+      "place": "Vietnamese baguette workshop",
+      "text": "The baguette came to Vietnam with the French, more than a century ago. Over the years, local bakers made it their own, with a lighter crumb and a thinner, crisper crust. In Hoi An it became part of daily life, filled with pâté, fresh herbs and a little chilli, and sold from small shops around the old town. Today, people travel a long way to taste it. Here, you can make one with your own hands.",
+      "image": "/img/baguette.jpg",
+      "image2": "",
+      "image2_alt": ""
+    },
+    {
+      "title": "A village that grows *by hand*",
+      "place": "Tra Que herb village, Hoi An",
+      "text": "For centuries, Tra Que has fed the kitchens of Hoi An. Its farmers still tend every bed by hand and feed the soil the old way, with algae from the nearby river, which is why the herbs here carry a fragrance found nowhere else. Walk the gardens, gather what the season offers, then cook the village’s signature dishes beside a local chef. Truly organic, deeply rooted, and lunch is the meal you made.",
+      "image": "/img/cooking-class.jpg",
+      "image2": "",
+      "image2_alt": ""
+    },
+    {
+      "title": "Sunset *cruise*",
+      "place": "Thu Bon River, Hoi An, at golden hour",
+      "text": "As the light turns gold, cruise along the Thu Bon River and watch the sun go down over the water, aboard a private lantern-lit boat. The day’s flavours settle into memory as the river slows around you.",
+      "image": "/img/sunset-cruise.jpg",
+      "image2": "/img/boat-lounge.jpg",
+      "image2_alt": "The lantern-lit lounge of the private river boat"
+    },
+    {
+      "title": "The *healing* herbs",
+      "place": "A countryside herb farm",
+      "text": "At a quiet countryside herb farm, go deep into the old herbal remedies of Hoi An: how generations here have turned leaves, roots and flowers into ways to relax, to heal and to stay well. Feel them for yourself in a soothing herbal ritual, then share a farm-to-table lunch.",
+      "image": "/img/herbs.jpg",
+      "image2": "",
+      "image2_alt": ""
+    },
+    {
+      "title": "The *village* makers",
+      "place": "The rice villages",
+      "text": "Ride pillion on a vintage Vespa to the families who still make rice paper and noodles by hand, and the small distillery where rice becomes wine, as the sun sets over the paddies.",
+      "image": "/img/vespa.jpg",
+      "image2": "",
+      "image2_alt": ""
+    },
+    {
+      "title": "Down the *alleyways*",
+      "place": "Hoi An by night",
+      "text": "Leave the lanterns behind and follow local drivers into the narrow lanes where Hoi An truly eats. Plastic stools on the pavement, broths that have simmered for hours, recipes handed down through generations of the same family. Stall by stall, taste the town as its people have always lived it: unhurried, generous and honest to the last bite.",
+      "image": "/img/streetfood.jpg",
+      "image2": "",
+      "image2_alt": ""
+    }
+  ]
+}
