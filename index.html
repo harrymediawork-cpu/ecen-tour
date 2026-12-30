@@ -330,6 +330,7 @@ input::placeholder,textarea::placeholder{color:#6E6557;opacity:1}
 .pd{padding-bottom:12px}.pd p{margin-bottom:15px}.pd p.pd-n{margin-bottom:4px}.pd b{font-size:13px;letter-spacing:.12em;margin-bottom:2px}
 .pk-hi{list-style:none;margin:20px 0 0;padding:0}
 .pk-hi li{border-top:1px solid var(--rule);padding:9px 0;font-size:16px;line-height:1.4}
+.pk-hi b{font-weight:500}
 .pk.dark .pk-hi li{border-top-color:rgba(245,242,234,.25);color:#F5F2EA}
 .pk .desc{flex:none}.pk .price{margin-top:auto!important}.pk-hi{margin-bottom:22px}
 /* Optional add-ons */
@@ -481,13 +482,15 @@ const pkHi=[['Romantic dinner on a bamboo raft',
  'Vietnamese baguette workshop',
  'Cooking class in Tra Que, the organic vegetable village',
  'Sunset cruise and lantern-lit Hoi An Ancient Town',
- 'Herbal healing on a countryside farm'],
+ 'Herbal healing on a countryside farm',
+ '<b>All Meals Inclusive</b>'],
  ['Vintage Vespa to the villages at sunset',
  'Vietnamese baguette workshop',
  'Cooking class in Tra Que, the organic vegetable village',
  'An elegant riverside dinner overlooking Hoi An Ancient Town',
  'Private pool villa by the sea in Da Nang',
- 'Daily spa rituals, with yoga and breathwork']];
+ 'Daily spa rituals, with yoga and breathwork',
+ '<b>All Meals Inclusive</b>']];
 const pkTags=['Discovery &amp; local life','Total rest &amp; wellness'];
 document.getElementById('pks').innerHTML=pks.map(([s,n,r,sub,d,p],i)=>`<div class="pk fade ${i?'dark':''}"><div class="pk-media"><img class="ph" src="img/${s}" alt="" loading="lazy"><span class="pk-tag">${pkTags[i]}</span></div><div class="pk-body"><h3>${n}</h3><p class="rec">${r}</p><p class="sub">${sub}</p><p class="desc">${d}</p><ul class="pk-hi">${pkHi[i].map(x=>`<li>${x}</li>`).join('')}</ul><div class="price"><b>From, per person</b><span>${p}</span></div><div class="pk-ctas"><a class="btn pk-cta" href="#enquire" data-pk="${n.replace('&amp;','&')}">Request this journey</a><a class="pk-link" href="#plan-${i}">See the itinerary</a></div></div></div>`).join('');
 const plans=[{n:'Explore &amp; Experience',k:'5 days, 4 nights · Palm Garden Beach Resort &amp; Spa · from A$2,500',h:'Live it <i>like a local</i>',l:'For travellers who love the outdoors and want Hoi An at street level: its kitchens, farms, river and street food.',d:[
